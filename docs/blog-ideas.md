@@ -1,7 +1,5 @@
 # Phlorum: blog ideas
 
-Dec 21, 2026 · @George M
-
 Ideas for posts that bring in the people who hire Phlorum, not just their peers. Each one links to an existing page on phlorum.com, so a reader always has a next step. Prices quoted are the ones Phlorum already publishes, checked on 21 December 2026.
 
 ## Who reads, and how to write for them

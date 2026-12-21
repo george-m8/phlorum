@@ -1,16 +1,8 @@
-# Phlorum: SEO and AI visibility review (email draft)
-
-Dec 21, 2026 · @George M
-
-*Draft for Greg to edit and send. Every point was checked against the live site’s code on 21 December 2026. Internal notes are at the bottom and should be removed before sending.*
-
----
-
 **Subject:** A few ideas to win more local work from phlorum.com
 
 Hi \[name\],
 
-After taking a look into the phlorum.com SEO and performing searches with various commonly used AI search and chat platforms, I've created a report detailing what works, and what should be changed. 
+After taking a look into the phlorum.com SEO and performing searches with various commonly used AI search and chat platforms, I've created a report detailing what works, and what should be changed.
 
 Phlorum has better raw material than most competitors, but the site doesn’t make enough of it. Below is what’s working, what I’d change, and what local competitors are doing that you could match or beat.
 
@@ -31,22 +23,33 @@ Phlorum has better raw material than most competitors, but the site doesn’t ma
 ### Quick fixes:
 
 #### Content
-**Headings (urgent).** Every page starts with a hidden heading, “Phlorum - Page Content”, and most pages have four to nine top-level headings. This is generally considered incredibly bad for SEO and can lead to Google penalising your site, this doesn't appear to be having disasterous effects, but is a quick and big win.
-**Make more awards.** PCA Contractor of the Year 2025 only appears as a small logo near the bottom of the homepage. It should sit at the top beside your Google rating.
+
+**Headings.** Every page starts with a hidden heading, “Phlorum - Page Content”, and most pages have four to nine top-level headings. Google copes with this and won't penalise you for it, but one clear main heading per page helps search engines, AI tools and screen readers understand each page. It's a quick and easy win.
+
+**Make more of your awards.** PCA Contractor of the Year 2025 only appears as a small logo near the bottom of the homepage. It should sit at the top beside your Google rating.
+
 **One set of contact details everywhere.** The header shows 0808 168 9540, the footer and Google Business Profile show 01273 307167, and the review count reads 535 on the site but 538 on Google. Your Google profile’s address also leaves out Hunns Mere Way and Woodingdean, and its “About” description is empty. Consistent details help both Google Maps and AI tools trust you.
-**Keep the BNG page current.** The rules here are potentially out of date. You are the experts here so I will refer that to yourselves.
-**Small mistakes.** The hero image is labelled “Hereo Image”, an award logo is labelled “Enviroment”, and thirteen pages have no meta description, including all four case study pages. 
+
+**Keep the BNG page current.** The BNG page doesn't yet mention the changes that took effect on 6 August 2026, such as the new 0.2 hectare exemption. You're the experts, so I'll leave the detail to you.
+
+**Small mistakes.** The hero image is labelled “Hereo Image”, an award logo is labelled “Enviroment”, and thirteen pages have no meta description, including all four case study pages.
 
 #### Technical
+
 **Review markup.** Seven pages describe your reviews as a “Product” reviewed by Phlorum itself. Google’s guidelines don’t allow a business to mark up reviews of itself this way, so at best it’s ignored. Replace it with proper local business markup.
+
 **Desktop layout jump.** On desktop the homepage hero image loads without a fixed size, so the page jumps as it appears. Google’s threshold is 0.1, and this page scored 0.49. It’s a one-line fix.
-**Small issues.** Images are small and heavily compressed, with no sharper versions for modern screens. The mobile homepage banner is 270 pixels wide but is stretched to fill the screen - that’s part of why the site is fast, but on a phone or laptop it looks soft and dated. Serving properly sized versions keeps the speed and looks far more professional.
+
+**Images.** Images are small and heavily compressed, with no sharper versions for modern screens. The mobile homepage banner is 270 pixels wide but is stretched to fill the screen. That’s part of why the site is fast, but on a phone or laptop it looks soft and dated. Serving properly sized versions keeps the speed and looks far more professional.
 
 ### Bigger opportunities:
 
 **Commit to your local area.** The homepage says “a national team” and “Serving The UK”, and your structured data lists your area as the whole United Kingdom. Meanwhile your knotweed survey page says homeowners near your offices can often get a *free* survey. That’s a real local advantage the site barely mentions. Clients who come from further afield (Birmingham, for example) find you through reputation, not search. Being clearly the Sussex and South East specialist wins more of the nearby work, which is also cheaper to deliver.
+
 **Different areas for different services.** Ecology and bat surveys are site visits, so they suit Sussex, Surrey, Kent and Hampshire. Knotweed suits the South East and London. Air quality, odour and expert witness work can stay national. Each department page can say this plainly.
+
 **Town and county pages.** *See the competitor section below.*
+
 **Blog topics for all of your customers.** Recent posts (data centre air quality, Policy GLE3, odour near wastewater works) build authority with planners and big clients. Big clients are unlikely to learn about the policies and changes from an ecological consultancy website. There’s little for the homeowner or small builder who has just been told they need an ecologist. I’ve put together a list of ideas separately.
 
 ## What competitors do that you could match
@@ -96,11 +99,13 @@ So the AI tools already trust you. They just can’t find the specific facts tha
 - Add a “BNG in East Sussex” page (and West Sussex, Surrey and Kent) that covers the August 2026 changes.
 - Get listed on the planning and ecology directories these tools quote, such as The Planning Review.
 
-* One consistent name, address and phone number across the site, Google and directories.
-* Local business and service markup on every service page, and FAQ markup on all the Q&A sections. The bat page has seven good Q&As with no markup.
-* A short facts block on the homepage and About page covering founding year, areas covered, accreditations, awards, review rating and the free knotweed ID.
-* An llms.txt file: a plain summary of the site for AI tools. You don’t have one yet.
-* Content that answers questions directly, with prices where possible, which you already do better than most.
+And the basics that help every AI tool:
+
+- One consistent name, address and phone number across the site, Google and directories.
+- Local business and service markup on every service page, and FAQ markup on all the Q&A sections. The bat page has seven good Q&As with no markup.
+- A short facts block on the homepage and About page covering founding year, areas covered, accreditations, awards, review rating and the free knotweed ID.
+- An llms.txt file: a plain summary of the site for AI tools. You don’t have one yet.
+- Content that answers questions directly, with prices where possible, which you already do better than most.
 
 ## Next steps
 

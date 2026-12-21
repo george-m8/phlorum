@@ -24,7 +24,7 @@ Phlorum has better raw material than most competitors, but the site doesn’t ma
 
 #### Content
 
-**Headings.** Every page starts with a hidden heading, “Phlorum - Page Content”, and most pages have four to nine top-level headings. Google copes with this and won't penalise you for it, but one clear main heading per page helps search engines, AI tools and screen readers understand each page. It's a quick and easy win.
+**Headings (fix this first).** Every page starts with a hidden heading, “Phlorum - Page Content”, and most pages have four to nine top-level headings. Google won't penalise this on its own, but you're losing potential on every page. The most important heading on each page is spent on text that says nothing about it, some of the search tools I tested listed your pages under the title “Phlorum - Page Content”, and screen readers read it aloud to visitors. It costs almost nothing to fix, and every page gains at once.
 
 **Make more of your awards.** PCA Contractor of the Year 2025 only appears as a small logo near the bottom of the homepage. It should sit at the top beside your Google rating.
 

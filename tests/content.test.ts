@@ -30,3 +30,16 @@ describe('content files', () => {
     for (const f of files) expect(readFileSync(`${dir}/${f}`, 'utf8')).not.toMatch(/areaServed.*United Kingdom|- United Kingdom/);
   });
 });
+
+describe('guides', () => {
+  const dir = 'src/content/guides';
+  it('have unique slugs and a published date', () => {
+    const slugs: string[] = [];
+    for (const f of readdirSync(dir)) {
+      const raw = readFileSync(`${dir}/${f}`, 'utf8').split('---')[1];
+      slugs.push(/^slug: (.*)$/m.exec(raw)![1]);
+      expect(raw, f).toMatch(/^published: "\d{4}-\d{2}-\d{2}"$/m);
+    }
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+});

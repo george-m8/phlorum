@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import AwardsStrip from '../components/AwardsStrip.astro';
+import { business } from '../data/business';
+import { faqPage } from '../lib/schema';
+const faqs = [
+  { q: 'Which surveys does my planning application need?', a: 'It depends on the site. A preliminary ecological appraisal shows which species and habitats need further survey.' },
+  { q: 'How do survey seasons affect my programme?', a: 'Bat emergence surveys run May to September, so a missed season can add months. Book early.' },
+  { q: 'Can you cover ecology, net gain and air quality together?', a: 'Yes. One team covers ecology, biodiversity net gain, Japanese knotweed and air quality for the same scheme.' },
+];
+---
+
+<Base title="Ecology, net gain and air quality for developers | Phlorum" description="Phlorum helps developers and planners in Sussex with ecology surveys, biodiversity net gain, Japanese knotweed and air quality assessments for planning." crumbs={[{ name: 'Developers', path: '/developers/' }]} schema={[faqPage(faqs)]}>
+  <section class="bg-downland-deep text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h1 class="max-w-3xl text-white">Ecology, net gain and air quality that keep planning on programme</h1>
+      <p class="mt-5 max-w-3xl text-lg text-white/90">One team for surveys, biodiversity net gain, Japanese knotweed and air quality, with reports planning officers can use.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/contact-us/" class="rounded-[6px] bg-gorse px-6 py-3 font-semibold text-slate no-underline">Talk to an ecologist</a>
+        <a href={business.phoneHref} class="rounded-[6px] border border-white/60 px-6 py-3 text-white no-underline">{business.phone}</a>
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2>Services for developers</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {business.departments.map((d) => <li class="rounded-[6px] bg-paper border border-slate/10 p-6"><h3><a href={d.path}>{d.name}</a></h3><p class="mt-2 text-flint">{d.blurb}</p></li>)}
+    </ul>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2>Accreditations and awards</h2>
+    {/* TODO(#117): client logos (Wates, Costain, Savills and others) once permission is confirmed */}
+    <div class="mt-6"><AwardsStrip /></div>
+  </section>
+  <section class="mx-auto max-w-3xl px-4 mt-16">
+    <h2>Common questions</h2>
+    <div class="mt-6"><FAQ items={faqs} /></div>
+    <p class="mt-6"><a href="/guides/bng-changes-august-2026/">Read: biodiversity net gain changes from August 2026 →</a> · <a href="/case-studies/">Case studies →</a></p>
+  </section>
+  <CTA heading="Planning a scheme?" text="Tell us the site and the planning stage, and we will say what is needed." />
+</Base>

@@ -21,3 +21,17 @@ export const pageSchema = z.object({
   areaLinks: z.array(link).default([]),
 });
 export type PageData = z.infer<typeof pageSchema>;
+
+// Guides: dated, answer-first articles with FAQs, written by the team.
+export const guideSchema = z.object({
+  slug: z.string().min(3),
+  title: z.string().min(10),
+  description: z.string().min(50).max(165),
+  h1: z.string().min(5),
+  answer: z.string().min(40),
+  audience: z.string(),
+  published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  related: z.array(link).default([]),
+});
+export type GuideData = z.infer<typeof guideSchema>;

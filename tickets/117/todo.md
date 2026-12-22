@@ -21,11 +21,11 @@ Greg agreed the plan; build started (run 1 done).
 
 ## Run 3: everything else
 
-- [ ] T12 `/homeowners/` and `/developers/`.
-- [ ] T13 3 guides (Article + author JSON-LD, dated).
-- [ ] T14 About (team, awards and accreditations section, facts, history, offices), case studies index + 2.
-- [ ] T15 Contact (demo form, free knotweed photo ID route), 404.
-- [ ] T16 `llms.txt` endpoint, `robots.txt`, sitemap config.
+- [x] T12 `/homeowners/` and `/developers/`.
+- [x] T13 3 guides (Article + author JSON-LD, dated).
+- [x] T14 About (team, awards and accreditations section, facts, history, offices), case studies index + 2.
+- [x] T15 Contact (demo form, free knotweed photo ID route), 404.
+- [x] T16 `llms.txt` endpoint, `robots.txt`, sitemap config.
 
 ## Run 4: images, checks, wrap-up (Checkpoint B)
 

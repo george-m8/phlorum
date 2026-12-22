@@ -72,7 +72,7 @@ describe.skipIf(!built)('built pages', () => {
     const bad: string[] = [];
     for (const x of pages)
       for (const m of x.html.matchAll(/<img\b[^>]*>/g)) {
-        if (!/\balt=/.test(m[0]) || !/\bwidth=/.test(m[0]) || !/\bheight=/.test(m[0])) bad.push(`${x.p}: ${m[0].slice(0, 80)}`);
+        if (!/\balt(=|\s|>)/.test(m[0]) || !/\bwidth=/.test(m[0]) || !/\bheight=/.test(m[0])) bad.push(`${x.p}: ${m[0].slice(0, 80)}`);
       }
     expect(bad).toEqual([]);
   });

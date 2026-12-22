@@ -67,3 +67,9 @@
 - `tests/dist.test.ts` and `npm run check:dist` (build + 9 checks: one H1, unique titles/descriptions, canonical, noindex, JSON-LD parses, internal links resolve, img alt/size, one phone number). All pass.
 - Unsplash request `117-countryside` had status `error`: the bluebells pick id had a typo (`KlnXhZ58vFY` should be `KInXhZ58vFY`). Fixed; waiting for delivery.
 - Still to do in run 4 part 2: T17 place photos, T18 client images, T20 final checks and screenshots.
+
+## Run 4 notes
+
+- T17 done: 10 Unsplash photos copied from `projects/phlorum/src/assets/photos/` (image-gen delivered them to the project folder, not the site) into `src/assets/photos/`. Home hero uses the South Downs track; service/area pages show a stable per-path photo with credit; footer lists all credits.
+- T18 not done: `client-images/` has 616 files (awards logos, team headshots, job photos). Open TODOs: `AwardsStrip.astro` logos, `about.astro` headshots. Needs choosing from the contact sheets.
+- T20 partly done: astro check 0 errors, 21 tests and check:dist pass; home screenshots retaken.

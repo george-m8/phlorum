@@ -1,5 +1,6 @@
 ---
 import { business } from '../data/business';
+import { photos } from '../lib/photos';
 const areas = [
   { name: 'Brighton and Hove', href: '/areas/brighton-and-hove/' },
   { name: 'East Sussex', href: '/areas/east-sussex/' },
@@ -42,6 +43,7 @@ const areas = [
     </nav>
   </div>
   <div class="border-t border-white/15 px-4 py-4 text-center text-xs text-chalk/80">
-    Concept redesign for Phlorum, not the live site. Photos: Unsplash (credits beside each photo).
+    Concept redesign for Phlorum, not the live site. Photos from Unsplash:
+    {photos.map((p, i) => <><a class="text-chalk underline" href={p.photoUrl}>{p.photographer}</a>{i < photos.length - 1 ? ', ' : '.'}</>)}
   </div>
 </footer>

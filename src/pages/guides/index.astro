@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+const guides = (await getCollection('guides')).map((g) => g.data);
+---
+
+<Base title="Ecology guides for homeowners and developers | Phlorum" description="Plain-English guides to bat surveys, biodiversity net gain and ecology terms, written by the Phlorum ecology team in Brighton." crumbs={[{ name: 'Guides', path: '/guides/' }]}>
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h1>Guides</h1>
+    <p class="mt-4 max-w-2xl text-lg">Short answers to the questions people ask before a survey.</p>
+    <ul class="mt-8 grid gap-6 md:grid-cols-3">
+      {guides.map((g) => (
+        <li class="rounded-[6px] bg-paper border border-slate/10 p-6">
+          <p class="text-sm text-flint">{g.audience}</p>
+          <h2 class="mt-1 text-xl"><a href={`/guides/${g.slug}/`}>{g.h1}</a></h2>
+          <p class="mt-2 text-flint">{g.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CTA />
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/business';
+const field = 'mt-1 w-full rounded-[6px] border border-slate/30 bg-white px-3 py-2';
+---
+
+<Base title="Contact Phlorum: ecology and knotweed advice in Brighton" description="Contact Phlorum in Woodingdean, Brighton for ecology surveys, Japanese knotweed removal, biodiversity net gain and air quality advice." crumbs={[{ name: 'Contact', path: '/contact-us/' }]}>
+  <section class="mx-auto max-w-6xl px-4 py-12 grid gap-12 lg:grid-cols-[1fr_22rem]">
+    <div>
+      <h1>Contact us</h1>
+      <p class="mt-4 max-w-2xl text-lg">Tell us about your site or property and a named ecologist will reply. For a quick answer, call {business.phone}.</p>
+      <form class="mt-8 space-y-5 max-w-xl" id="photo" method="get" action="/contact-us/">
+        <label class="block">Your name<input class={field} type="text" name="name" autocomplete="name" /></label>
+        <label class="block">Phone or email<input class={field} type="text" name="contact" /></label>
+        <label class="block">I am a<select class={field} name="who"><option>Homeowner</option><option>Developer or planner</option></select></label>
+        <label class="block">How can we help?<textarea class={field} name="message" rows="4"></textarea></label>
+        <label class="block">Photo of a plant (free knotweed ID)<input class={field} type="file" name="photo" accept="image/*" /></label>
+        <button class="rounded-[6px] bg-downland px-6 py-3 font-semibold text-white" type="submit">Send</button>
+        <p class="text-sm text-flint">Demo: this form does not send anything.</p>
+      </form>
+    </div>
+    <aside class="self-start rounded-[6px] bg-paper border border-slate/10 p-6">
+      <h2 class="text-lg">Phlorum</h2>
+      {/* TODO(#117): street address and postcode */}
+      <address class="not-italic mt-3">{business.address.locality}, {business.address.region}</address>
+      <p class="mt-3"><a href={business.phoneHref} class="font-semibold">{business.phone}</a></p>
+      <p class="mt-3 text-flint">Areas: Brighton and Hove, East Sussex and West Sussex.</p>
+    </aside>
+  </section>
+</Base>

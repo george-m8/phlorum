@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { caseStudies } from '../../data/caseStudies';
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const rows = [
+  ['The problem', 'TODO(#117): what the client faced.'],
+  ['What we did', 'TODO(#117): surveys, treatment or reports delivered.'],
+  ['The result', 'TODO(#117): outcome, timescale and any figures Phlorum can publish.'],
+];
+---
+
+<Base title={`${c.title} | Phlorum`} description={`${c.summary} Sample case study layout.`} crumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: c.title, path: `/case-studies/${c.slug}/` }]}>
+  <section class="bg-sky">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <p class="text-sm text-flint">{c.audience} · {c.area}</p>
+      <h1 class="mt-2 max-w-3xl">{c.title}</h1>
+      <p class="mt-5 max-w-3xl text-lg">{c.summary}</p>
+    </div>
+  </section>
+  <div class="mx-auto max-w-3xl px-4 mt-12 space-y-8">
+    <p class="rounded-[6px] bg-gorse/30 p-4">Sample layout. Phlorum to supply the real details; nothing below is a claim about a real job.</p>
+    {rows.map(([h, t]) => <section><h2>{h}</h2><p class="mt-2 text-flint">{t}</p></section>)}
+    <p>Service: <a href={c.service.path}>{c.service.name}</a></p>
+  </div>
+  <CTA />
+</Base>

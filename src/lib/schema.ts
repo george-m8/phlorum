@@ -69,7 +69,7 @@ export function article(a: {
   path: string;
   published: string;
   modified?: string;
-  author: { name: string; path: string };
+  author: { name: string; path?: string };
 }): Json {
   return {
     '@context': 'https://schema.org',
@@ -79,7 +79,9 @@ export function article(a: {
     mainEntityOfPage: abs(a.path),
     datePublished: a.published,
     dateModified: a.modified ?? a.published,
-    author: { '@type': 'Person', name: a.author.name, url: abs(a.author.path) },
+    author: a.author.path
+      ? { '@type': 'Person', name: a.author.name, url: abs(a.author.path) }
+      : { '@id': business.url + '/#organisation', '@type': 'Organization', name: a.author.name },
     publisher: { '@id': business.url + '/#organisation' },
   };
 }

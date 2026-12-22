@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import AwardsStrip from '../components/AwardsStrip.astro';
+import { business } from '../data/business';
+import { faqPage } from '../lib/schema';
+const faqs = [
+  { q: 'Do I need a bat survey for a loft conversion?', a: 'Often, in older buildings. A daytime roost assessment tells you whether more survey work is needed.' },
+  { q: 'I think I have Japanese knotweed. What should I do?', a: 'Send us a photo. We identify it for free, then advise on treatment with a 10-year guarantee.' },
+  { q: 'Will this delay my sale or my building work?', a: 'Not if you start early. We explain the timings and survey seasons up front.' },
+];
+const jobs = [
+  ['A loft or extension', 'Bat surveys', '/ecology/protected-species/bats/'],
+  ['A plant you are worried about', 'Free knotweed photo ID', '/japanese-knotweed/'],
+  ['Selling a house with knotweed', 'Knotweed removal and guarantee', '/japanese-knotweed/removal/'],
+  ['A council ecology request', 'Preliminary ecological appraisal', '/ecology/surveys/'],
+];
+---
+
+<Base title="Ecology and knotweed help for homeowners in Sussex | Phlorum" description="Bat surveys for loft conversions and free Japanese knotweed photo ID for Sussex homeowners, from a Brighton team rated 5.0 on Google." crumbs={[{ name: 'Homeowners', path: '/homeowners/' }]} schema={[faqPage(faqs)]}>
+  <section class="bg-sky">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h1 class="max-w-3xl">Ecology and knotweed help for homeowners</h1>
+      <p class="mt-5 max-w-3xl text-lg">Whether the council wants a bat survey or you have found a plant that looks like Japanese knotweed, we tell you in plain English what is needed, how long it takes and what happens next.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/contact-us/#photo" class="rounded-[6px] bg-downland px-6 py-3 font-semibold text-white no-underline">Send a knotweed photo</a>
+        <a href={business.phoneHref} class="rounded-[6px] border border-slate/40 px-6 py-3 text-slate no-underline">{business.phone}</a>
+      </div>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2>What do you need?</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+      {jobs.map(([need, svc, href]) => (
+        <li class="rounded-[6px] bg-paper border border-slate/10 p-6"><p class="text-flint">{need}</p><h3 class="mt-1"><a href={href}>{svc} →</a></h3></li>
+      ))}
+    </ul>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16"><h2>Trusted and accredited</h2><div class="mt-6"><AwardsStrip /></div></section>
+  <section class="mx-auto max-w-3xl px-4 mt-16">
+    <h2>Common questions</h2>
+    <div class="mt-6"><FAQ items={faqs} /></div>
+    <p class="mt-6"><a href="/guides/bat-survey-loft-conversion/">Read: do I need a bat survey for a loft conversion? →</a></p>
+  </section>
+  <CTA />
+</Base>

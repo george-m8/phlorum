@@ -14,10 +14,10 @@ Greg agreed the plan; build started (run 1 done).
 
 ## Run 2: service structure
 
-- [ ] T8 Content collections + zod schemas + `tests/content.test.ts`.
-- [ ] T9 4 department hubs (each states its own service area).
-- [ ] T10 5 service pages at their current URLs (answer-first, price from, season, licence holders, Q&A, local areas, CTA).
-- [ ] T11 3 area pages and 3 service × area pages; `/not-in-demo/` page.
+- [x] T8 Content collections + zod schemas + `tests/content.test.ts`.
+- [x] T9 4 department hubs (each states its own service area).
+- [x] T10 5 service pages at their current URLs (answer-first, price from, season, licence holders, Q&A, local areas, CTA).
+- [x] T11 3 area pages and 3 service × area pages; `/not-in-demo/` page.
 
 ## Run 3: everything else
 

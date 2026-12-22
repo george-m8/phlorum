@@ -37,10 +37,15 @@
 - Scope 26 pages, banner credit "ideanauts.co.uk", BNG as own hub: yes.
 - Unverified facts: leave out, leave space to add later, nothing untrue.
 
+## Done, run 2 (T8-T11)
+
+- One `pages` content collection (`src/content/pages/*.md`, schema in `src/lib/pageSchema.ts`) feeds one template `src/pages/[...slug].astro`: 4 department hubs, 5 services, 3 areas, 3 service x area pages, plus `/not-in-demo/`. Service and FAQPage JSON-LD per page. Tests, build and astro check pass.
+- Area pages have no `/areas/` index, so the breadcrumb is Home > Area (no dead link).
+- New placeholders: prices (`priceFrom` null), hero photo on these pages (T17), season wording and newt/knotweed timings are general guidance to confirm with Phlorum.
+
 ## Next steps
 
-- Run 2 (T8–T11): content collections, 4 department hubs, 5 services, 3 areas,
-  3 service × area pages, `/not-in-demo/`.
+- Run 3 (T12-T16): homeowners, developers, guides, about, case studies, contact, 404, llms.txt, robots, sitemap config.
 - Unsplash request `117-countryside` has 64 candidates and needs picking
   (T17), best done in run 4 so the photos land before the screenshots.
 

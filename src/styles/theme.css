@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+
+/* Contrast ratios are against chalk (#F7F4EC) unless noted. */
+@theme {
+  --color-chalk: #f7f4ec;
+  --color-paper: #ffffff;
+  --color-slate: #1d2a2e; /* ~14:1 body text; footer bg */
+  --color-downland: #2e5e3e; /* ~7:1 primary, links, buttons (white on it ~7.7:1) */
+  --color-downland-deep: #1f4229; /* hover, hero overlay */
+  --color-flint: #5e6b6e; /* ~5:1 secondary text */
+  --color-gorse: #e2b13c; /* highlights only; never text on light. ~8:1 on slate */
+  --color-sky: #dce8ec; /* soft section background; slate text ~11:1 */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-card: 6px;
+}
+
+@layer base {
+  html { font-size: 18px; scroll-behavior: smooth; }
+  body { background: var(--color-chalk); color: var(--color-slate); font-family: var(--font-sans); line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.25rem, 5vw + 1rem, 3.5rem); font-weight: 600; }
+  h2 { font-size: clamp(1.6rem, 2vw + 1rem, 2.25rem); font-weight: 600; }
+  h3 { font-size: 1.25rem; font-weight: 600; }
+  a { color: var(--color-downland); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--color-gorse); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}

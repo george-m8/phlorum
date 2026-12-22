@@ -24,7 +24,7 @@ export const business = {
   ],
   accreditations: [
     { name: 'Property Care Association (PCA) member', short: 'PCA' },
-    { name: 'ISO accredited', short: 'ISO' }, // TODO(#117): confirm which ISO standards
+    { name: 'ISO 9001, ISO 14001 and ISO 45001 certified', short: 'ISO 9001 · 14001 · 45001' }, // TODO(#117): confirm certificate is current
   ],
   // TODO(#117): confirm with Phlorum: CIEEM membership and bat licence holder names
   team: [

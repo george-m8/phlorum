@@ -30,6 +30,6 @@ Greg agreed the plan; build started (run 1 done).
 ## Run 4: images, checks, wrap-up (Checkpoint B)
 
 - [x] T17 Pick Unsplash photos from `117-countryside` contact sheets (or place them if already delivered); credits on page.
-- [ ] T18 Drop in any client images that have arrived in `projects/phlorum/client-images/`.
+- [x] T18 PCA Awards 2025 and ISO (9001/14001/45001, Lloyd's Register mark) logos placed; headshots left as placeholders (no named-person photos found).
 - [x] T19 `tests/dist.test.ts` + `npm run check:dist` (one H1, unique titles/descriptions, canonical, noindex, breadcrumbs, links resolve, img sizes, one phone number).
-- [ ] T20 `astro check`, full test + build, screenshots of Home, a service and a service × area page; check against spec success criteria.
+- [x] T20 `astro check`, full test + build, screenshots of Home, a service and a service × area page; check against spec success criteria.

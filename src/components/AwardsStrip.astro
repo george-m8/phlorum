@@ -1,9 +1,13 @@
 ---
 import { business } from '../data/business';
-// TODO(#117): swap these text badges for the real PCA, ISO and award logos from projects/phlorum/client-images/.
+// PCA award and ISO certification logos come from the client's own site. TODO(#117): confirm ISO 9001/14001/45001 certificate is current (Lloyd's Register mark).
 const badges = [...business.awards.map((a) => ({ label: a.short, sub: `${a.by} ${a.year}`, win: true })), ...business.accreditations.map((a) => ({ label: a.short, sub: 'Accredited', win: false }))];
 ---
 
+<div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+  <img src="/awards/pca-awards-2025.webp" width="204" height="142" alt="Property Care Association Awards 2025: Contractor of the Year" loading="lazy" class="h-24 w-auto rounded-[6px] bg-white p-2" />
+  <img src="/awards/iso-certified.webp" width="240" height="257" alt="Certified to ISO 9001, ISO 14001 and ISO 45001" loading="lazy" class="h-24 w-auto rounded-[6px] bg-white p-2" />
+</div>
 <ul class="flex flex-wrap items-center justify-center gap-4">
   {badges.map((b) => (
     <li class="flex items-center gap-3 rounded-[6px] bg-paper border border-slate/10 px-4 py-3">

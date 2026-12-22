@@ -73,3 +73,10 @@
 - T17 done: 10 Unsplash photos copied from `projects/phlorum/src/assets/photos/` (image-gen delivered them to the project folder, not the site) into `src/assets/photos/`. Home hero uses the South Downs track; service/area pages show a stable per-path photo with credit; footer lists all credits.
 - T18 not done: `client-images/` has 616 files (awards logos, team headshots, job photos). Open TODOs: `AwardsStrip.astro` logos, `about.astro` headshots. Needs choosing from the contact sheets.
 - T20 partly done: astro check 0 errors, 21 tests and check:dist pass; home screenshots retaken.
+
+## Done, run 5 (T18, T20)
+
+- AwardsStrip now shows the real PCA Awards 2025 Contractor of the Year logo and the ISO 9001/14001/45001 certified mark (`public/awards/`). Accreditation text updated to the three ISO standards.
+- astro check 0 errors, 21 tests pass, check:dist passes (29 pages). Screenshots: service x area page and About.
+- Still placeholders: team headshots (`about.astro`), developer client logos (permission needed), ISO certificate currency, prices, case study facts.
+- Awards-night photos (PCA271125-*) and the Sustain award photo exist in client-images but weren't used (people's faces; ask Phlorum first).

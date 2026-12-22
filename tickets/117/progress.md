@@ -43,3 +43,10 @@
   3 service × area pages, `/not-in-demo/`.
 - Unsplash request `117-countryside` has 64 candidates and needs picking
   (T17), best done in run 4 so the photos land before the screenshots.
+
+## Review feedback, run 1 (George)
+
+- Logo: Phlorum's own logo (`public/phlorum-20-years-logo.svg`, white version in footer) now in header and footer.
+- Nav: cut to Services (dropdown of the 4 departments), Homeowners, Developers, About, plus Get a quote. Phone moved to mobile menu and footer.
+- Font: Fraunces (felt cafe-like) replaced by Public Sans, a plain sans.
+- Images: 10 Unsplash picks written to `image-requests/117-countryside.json` (English/Dorset only; the bat and bird candidates were non-UK species, skipped). Client's own images (616 files) are placed at T18.

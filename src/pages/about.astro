@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import AwardsStrip from '../components/AwardsStrip.astro';
+import FactsBlock from '../components/FactsBlock.astro';
+import CTA from '../components/CTA.astro';
+import { business } from '../data/business';
+import { person } from '../lib/schema';
+const initials = (n: string) => n.replace(/^Dr /, '').split(' ').map((p) => p[0]).join('');
+const people = business.team.map((t) => person({ name: t.name, role: t.role, path: `/about/#${t.slug}` }));
+---
+
+<Base title="About Phlorum: Brighton ecology consultants, awards and accreditations" description="Phlorum has worked in ecology and environmental consulting for 23 years from Woodingdean, Brighton. PCA Contractor of the Year 2025." crumbs={[{ name: 'About', path: '/about/' }]} schema={people}>
+  <section class="bg-sky">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h1 class="max-w-3xl">About Phlorum</h1>
+      <p class="mt-5 max-w-3xl text-lg">Phlorum is an ecology and environmental consultancy in Woodingdean, Brighton, with {business.yearsInBusiness} years in business, serving homeowners and developers across Sussex.</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2>Awards and accreditations</h2>
+    {/* TODO(#117): ISO standards, CIEEM membership, licences, real logos */}
+    <p class="mt-3 max-w-2xl">{business.awards[0].name}, and accredited by the Property Care Association.</p>
+    <div class="mt-6"><AwardsStrip /></div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2>The team</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+      {business.team.map((t) => (
+        <li id={t.slug} class="flex gap-4 rounded-[6px] bg-paper border border-slate/10 p-6">
+          {/* TODO(#117): headshots from client-images (T18) */}
+          <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-downland text-lg font-bold text-white" aria-hidden="true">{initials(t.name)}</span>
+          <div><h3>{t.name}</h3><p class="text-flint">{t.role}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2>Phlorum at a glance</h2>
+    <div class="mt-6"><FactsBlock /></div>
+    <p class="mt-6">Our office: {business.address.locality}, {business.address.region}. <a href="/contact-us/">Contact us →</a></p>
+  </section>
+  <CTA />
+</Base>

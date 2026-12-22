@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { article, faqPage } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((g) => ({ params: { slug: g.data.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+const d = g.data;
+const path = `/guides/${d.slug}/`;
+const { Content } = await render(g);
+const date = new Date(d.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [
+  article({ title: d.h1, description: d.description, path, published: d.published, author: { name: 'Phlorum ecology team' } }),
+  ...(d.faqs.length ? [faqPage(d.faqs)] : []),
+];
+---
+
+<Base title={d.title} description={d.description} crumbs={[{ name: 'Guides', path: '/guides/' }, { name: d.h1, path }]} schema={schema}>
+  <section class="bg-sky">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <p class="text-sm text-flint">Guide for {d.audience.toLowerCase()} · <time datetime={d.published}>{date}</time> · By the Phlorum ecology team</p>
+      <h1 class="mt-2 max-w-3xl">{d.h1}</h1>
+      <p class="mt-5 max-w-3xl text-lg">{d.answer}</p>
+    </div>
+  </section>
+  <div class="mx-auto max-w-6xl px-4 mt-12 grid gap-12 lg:grid-cols-[1fr_20rem]">
+    <article class="prose-ph max-w-3xl">
+      <Content />
+      {d.faqs.length > 0 && (<><h2>Common questions</h2><div class="not-prose mt-4"><FAQ items={d.faqs} /></div></>)}
+    </article>
+    <aside class="self-start rounded-[6px] bg-paper border border-slate/10 p-5">
+      <h2 class="text-lg">Related</h2>
+      <ul class="mt-3 space-y-1">{d.related.map((l) => <li><a href={l.path}>{l.name}</a></li>)}</ul>
+    </aside>
+  </div>
+  <CTA />
+</Base>

@@ -1,0 +1,49 @@
+---
+import { business } from '../data/business';
+import { photos } from '../lib/photos';
+const areas = [
+  { name: 'Brighton and Hove', href: '/areas/brighton-and-hove/' },
+  { name: 'East Sussex', href: '/areas/east-sussex/' },
+  { name: 'West Sussex', href: '/areas/west-sussex/' },
+];
+---
+
+<footer class="mt-24 bg-slate text-chalk">
+  <div class="mx-auto max-w-6xl px-4 py-14 grid gap-10 md:grid-cols-4">
+    <div>
+      <img src="/phlorum-20-years-white.svg" alt="Phlorum, 20 years" width="190" height="54" class="h-14 w-auto" />
+      <address class="not-italic mt-3 text-sm leading-relaxed">
+        {business.address.locality}, {business.address.region}<br />
+        {/* TODO(#117): street address and postcode */}
+        <a href={business.phoneHref} class="text-white font-semibold">{business.phone}</a>
+      </address>
+      <p class="mt-3 text-sm">★ {business.rating.value} from {business.rating.count} Google reviews</p>
+    </div>
+    <nav aria-label="Services">
+      <p class="font-semibold text-white">Services</p>
+      <ul class="mt-3 space-y-1 text-sm">
+        {business.departments.map((d) => <li><a class="text-chalk" href={d.path}>{d.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Areas">
+      <p class="font-semibold text-white">Areas we cover</p>
+      <ul class="mt-3 space-y-1 text-sm">
+        {areas.map((a) => <li><a class="text-chalk" href={a.href}>{a.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="font-semibold text-white">Company</p>
+      <ul class="mt-3 space-y-1 text-sm">
+        <li><a class="text-chalk" href="/homeowners/">For homeowners</a></li>
+        <li><a class="text-chalk" href="/developers/">For developers</a></li>
+        <li><a class="text-chalk" href="/about/">About and accreditations</a></li>
+        <li><a class="text-chalk" href="/case-studies/">Case studies</a></li>
+        <li><a class="text-chalk" href="/contact-us/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/15 px-4 py-4 text-center text-xs text-chalk/80">
+    Concept redesign for Phlorum, not the live site. Photos from Unsplash:
+    {photos.map((p, i) => <><a class="text-chalk underline" href={p.photoUrl}>{p.photographer}</a>{i < photos.length - 1 ? ', ' : '.'}</>)}
+  </div>
+</footer>

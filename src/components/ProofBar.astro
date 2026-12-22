@@ -1,0 +1,18 @@
+---
+import { business } from '../data/business';
+const items = [
+  { big: `★ ${business.rating.value}`, small: `${business.rating.count} Google reviews` },
+  { big: 'PCA', small: business.awards[0].name },
+  { big: '10 years', small: 'knotweed guarantee' },
+  { big: `${business.yearsInBusiness} years`, small: 'in business' },
+];
+---
+
+<ul class="mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-4 gap-px bg-slate/10 border border-slate/10 rounded-[6px] overflow-hidden">
+  {items.map((i) => (
+    <li class="bg-paper px-4 py-5 text-center">
+      <p class="font-display text-2xl font-semibold text-downland">{i.big}</p>
+      <p class="text-sm text-flint">{i.small}</p>
+    </li>
+  ))}
+</ul>

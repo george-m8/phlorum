@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import ProofBar from '../components/ProofBar.astro';
+import AwardsStrip from '../components/AwardsStrip.astro';
+import FactsBlock from '../components/FactsBlock.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { business } from '../data/business';
+import { faqPage } from '../lib/schema';
+
+const faqs = [
+  { q: 'Where does Phlorum work?', a: 'We are based in Woodingdean, Brighton, and survey and treat across Brighton and Hove, East Sussex and West Sussex.' }, // TODO(#117): confirm coverage
+  { q: 'Can you identify Japanese knotweed from a photo?', a: 'Yes. Send us a photo and we will tell you for free whether it is knotweed.' },
+  { q: 'Are bat surveys only done in summer?', a: 'Emergence and re-entry surveys can only be done from May to September. Daytime inspections can happen all year, so book early.' }, // TODO(#117): confirm with Phlorum
+  { q: 'Do you work for both homeowners and developers?', a: 'Yes. We help homeowners with a loft, a garden or a property sale, and developers and planners with surveys, net gain and air quality for planning.' },
+];
+const steps = [
+  ['Tell us what you have', 'Send a photo, a plan or a planning reference.'],
+  ['We survey and advise', 'A named ecologist visits, then explains what is needed in plain English.'],
+  ['We deliver', 'Reports for planning, treatment with a guarantee, and a clear next step.'],
+];
+---
+
+<Base
+  title="Ecology and Japanese knotweed specialists in Brighton | Phlorum"
+  description="Phlorum is a Brighton ecology and environmental consultancy: bat surveys, Japanese knotweed removal, biodiversity net gain and air quality. 5.0 from 538 Google reviews."
+  schema={[faqPage(faqs)]}
+>
+  <section class="relative isolate overflow-hidden bg-downland-deep text-white">
+    {/* TODO(#117): replace this gradient with the picked Unsplash South Downs photo (run 4, T17) */}
+    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-downland-deep via-downland to-sky/40" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <p class="font-semibold tracking-wide uppercase text-sm text-gorse">Ecology and environmental consultants, Brighton</p>
+      <h1 class="mt-3 max-w-3xl text-white">Ecology and Japanese knotweed specialists for Sussex</h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/90">
+        {`Bat surveys, knotweed removal with a 10-year guarantee, biodiversity net gain and air quality, from a Brighton team rated ${business.rating.value} from ${business.rating.count} Google reviews.`}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact-us/" class="rounded-[6px] bg-gorse px-6 py-3 font-semibold text-slate no-underline">Get a quote</a>
+        <a href="/japanese-knotweed/" class="rounded-[6px] border border-white/60 px-6 py-3 text-white no-underline">Free knotweed photo ID</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="px-4 -mt-8 relative"><ProofBar /></div>
+
+  <section class="mx-auto max-w-6xl px-4 mt-20">
+    <h2>Who are you?</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <a href="/homeowners/" class="block rounded-[6px] bg-paper border border-slate/10 p-8 no-underline hover:border-downland">
+        <h3 class="text-downland">I'm a homeowner</h3>
+        <p class="mt-2 text-flint">Knotweed in the garden, a bat survey for a loft conversion, or a property sale.</p>
+        <span class="mt-4 inline-block font-semibold text-downland">Help for homeowners →</span>
+      </a>
+      <a href="/developers/" class="block rounded-[6px] bg-paper border border-slate/10 p-8 no-underline hover:border-downland">
+        <h3 class="text-downland">I'm a developer or planner</h3>
+        <p class="mt-2 text-flint">Surveys, net gain and air quality reports that planning officers accept.</p>
+        <span class="mt-4 inline-block font-semibold text-downland">Help for developers →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 mt-20">
+    <h2>What we do</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {business.departments.map((d) => (
+        <li class="rounded-[6px] bg-paper border border-slate/10 p-6 flex flex-col">
+          <h3><a href={d.path} class="text-slate no-underline hover:text-downland">{d.name}</a></h3>
+          <p class="mt-2 text-flint grow">{d.blurb}</p>
+          {/* TODO(#117): "From £" prices once Phlorum confirm them */}
+          <a href={d.path} class="mt-4 font-semibold">Find out more →</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-20 bg-sky py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2>Award-winning, accredited and independently reviewed</h2>
+      <p class="mt-3 max-w-2xl">Property Care Association Contractor of the Year 2025, and {business.rating.value} from {business.rating.count} Google reviews.</p>
+      <div class="mt-8"><AwardsStrip /></div>
+      <p class="mt-6"><a href="/about/">All accreditations and the team →</a></p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 mt-20">
+    <h2>How it works</h2>
+    <ol class="mt-6 grid gap-6 md:grid-cols-3">
+      {steps.map(([t, d], i) => (
+        <li class="rounded-[6px] bg-paper border border-slate/10 p-6">
+          <span class="font-display text-3xl text-gorse bg-slate rounded-full inline-grid h-12 w-12 place-items-center">{i + 1}</span>
+          <h3 class="mt-3">{t}</h3>
+          <p class="mt-1 text-flint">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 mt-20 grid gap-10 lg:grid-cols-2">
+    <div>
+      <h2>Phlorum at a glance</h2>
+      <div class="mt-6"><FactsBlock /></div>
+    </div>
+    <div>
+      <h2>Common questions</h2>
+      <div class="mt-6"><FAQ items={faqs} /></div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

@@ -2,48 +2,44 @@
 
 ## Done
 
-- Spec written (`spec.md`), based on the #116 review docs in `docs/`.
-- Plan written (`plan.md`, `todo.md`): current URLs checked against phlorum.com's sitemap and kept, palette and type proposed, own-image list, Unsplash request `projects/phlorum/image-requests/117-countryside.json`.
+- Spec, plan (`spec.md`, `plan.md`, `todo.md`). Greg agreed the plan.
+- Run 1 (T1–T7): Astro 7 + Tailwind v4 scaffold, theme tokens, `business.ts`,
+  `schema.ts` + tests (5 pass), Base layout (noindex, canonical, JSON-LD, demo
+  banner crediting ideanauts, skip link), Header (no-JS mobile menu), Footer,
+  Breadcrumbs, ProofBar, AwardsStrip, FactsBlock, FAQ, CTA, home page.
+  `npm test`, `npm run build`, `astro check` all clean.
 
 ## Placeholders
 
-None yet.
+`git grep 'TODO(#117)'` lists them all. Main ones:
+
+- `src/data/business.ts`: legal name, email, street address and postcode,
+  founding year, ISO standards, team roles and bios, prices (`from: null`),
+  CIEEM membership and bat licence holders (none claimed).
+- `src/components/FactsBlock.astro`, home FAQ: coverage beyond Sussex, bat
+  survey season wording.
+- `AwardsStrip.astro`: text badges until real logos are copied from
+  `projects/phlorum/client-images/` (T18).
+- Home hero: gradient until an Unsplash photo is picked (T17).
+- `CTA.astro`: "reply within one working day" needs confirming.
 
 ## Open questions
 
-1. **Phlorum's own images**: the agent can't download them from phlorum.com,
-   and image-gen only does Unsplash or generated images. Default: George or
-   Greg saves the ones we want (team, fieldwork, case study sites, award and
-   accreditation logos) into `/Users/george/agent-box/projects/phlorum/client-images/`.
-   The plan will list them. Until then, Unsplash countryside plus
-   `TODO(#117)` placeholders for people and logos.
-2. **Pitch scope**: about 25 pages (home, 4 department hubs, 5 services,
-   3 areas, 3 service × area, 2 audience pages, 3 guides, about, case
-   studies, contact). Default: this set. Say if it should be smaller
-   (e.g. just home + one of each type).
-3. **Unverified facts** (bat licence holder names, CIEEM membership,
-   Hampshire coverage, founding year, prices not on their site): default
-   is best reading, marked `TODO(#117): confirm with Phlorum`.
-4. **Who the demo banner credits**: default "Concept redesign for Phlorum,
-   not the live site", with the studio name left as `TODO(#117)`.
-5. **Hosting the demo for the pitch**: out of scope (nothing goes live).
-   Default: Greg shows it from a local build or screenshots.
-6. **Approach sign-off (gate)**: Greg to agree `plan.md` (URLs, look,
-   26 pages) before the build. Default: no build until a comment says go.
-7. **Legacy slugs** like `/ecology/protected-species/amphibians-2/`: default
-   keep them in the demo (no redirects needed); suggest cleaner slugs with
-   301s as a later production step.
-8. **Biodiversity net gain hub** at new `/biodiversity-net-gain/`: default
-   yes, as its own department, with the current BNG page kept as the service.
+1. **Cleaner legacy slugs** (`/amphibians-2/` etc.): kept in the demo.
+   George asked for a tidy-up ticket (301s and clean slugs for production).
+   Not created yet: do it at wrap-up with `ticket-create`.
+2. **Hosting**: George says Cloudflare (probably). Nothing deployed here.
 
 ## Answered
 
-None yet.
+- Own images: in `projects/phlorum/client-images/` (use `images.json`; copy
+  only the images used, resized).
+- Scope 26 pages, banner credit "ideanauts.co.uk", BNG as own hub: yes.
+- Unverified facts: leave out, leave space to add later, nothing untrue.
 
 ## Next steps
 
-- **Wait for Greg** to agree the approach in `plan.md` (or ask for changes).
-- Then build run 1 (`todo.md`): scaffold, theme, business data, schema lib,
-  layout, home page. Pick Unsplash photos once the contact sheets arrive.
-- George or Greg: save Phlorum's own images (list in `plan.md` section 4)
-  into `projects/phlorum/client-images/`.
+- Run 2 (T8–T11): content collections, 4 department hubs, 5 services, 3 areas,
+  3 service × area pages, `/not-in-demo/`.
+- Unsplash request `117-countryside` has 64 candidates and needs picking
+  (T17), best done in run 4 so the photos land before the screenshots.

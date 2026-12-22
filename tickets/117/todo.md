@@ -1,16 +1,16 @@
 # #117 tasks
 
-Don't start until Greg agrees the approach in `plan.md` (comment on #117).
+Greg agreed the plan; build started (run 1 done).
 
 ## Run 1: foundations (Checkpoint A)
 
-- [ ] T1 Scaffold Astro + Tailwind v4 + sitemap + Fraunces; `npm run build` passes on an empty page.
-- [ ] T2 `src/styles/theme.css` with the plan's palette and type tokens (contrast noted per token).
-- [ ] T3 `src/data/business.ts` (NAP, rating, awards, accreditations, departments with areaServed, team), unverified facts marked `TODO(#117)`.
-- [ ] T4 `src/lib/schema.ts` + `tests/schema.test.ts` (tests first).
-- [ ] T5 `Base.astro` (meta, canonical, noindex, JSON-LD, demo banner, skip link), Header, Footer, Breadcrumbs.
-- [ ] T6 Shared components: ProofBar, AwardsStrip, FactsBlock, FAQ, ServiceCard, AudienceCards, HowItWorks, CTA, PhotoCredit.
-- [ ] T7 Home page with real copy. Screenshots 390/1440.
+- [x] T1 Scaffold Astro + Tailwind v4 + sitemap + Fraunces; `npm run build` passes on an empty page.
+- [x] T2 `src/styles/theme.css` with the plan's palette and type tokens (contrast noted per token).
+- [x] T3 `src/data/business.ts` (NAP, rating, awards, accreditations, departments with areaServed, team), unverified facts marked `TODO(#117)`.
+- [x] T4 `src/lib/schema.ts` + `tests/schema.test.ts` (tests first).
+- [x] T5 `Base.astro` (meta, canonical, noindex, JSON-LD, demo banner, skip link), Header, Footer, Breadcrumbs.
+- [x] T6 Shared components: ProofBar, AwardsStrip, FactsBlock, FAQ, ServiceCard, AudienceCards, HowItWorks, CTA, PhotoCredit.
+- [x] T7 Home page with real copy. Screenshots 390/1440.
 
 ## Run 2: service structure
 

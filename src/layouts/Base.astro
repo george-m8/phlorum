@@ -1,0 +1,51 @@
+---
+import '../styles/theme.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { organisation, breadcrumbs as crumbSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: { name: string; path: string }[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, crumbs = [], schema = [], noindex = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const trail = crumbs.length ? [{ name: 'Home', path: '/' }, ...crumbs] : [];
+const jsonld = [organisation(), ...(trail.length ? [crumbSchema(trail)] : []), ...schema];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {/* Demo only: every page is noindex. Remove for a real launch. */}
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
+    <div class="bg-gorse text-slate text-center text-sm px-4 py-1.5">
+      Concept redesign for Phlorum, not the live site. {/* TODO(#117): studio credit, ideanauts.co.uk (George: "We are ideanauts.co.uk") */}
+      Prepared by <a class="text-slate font-medium" href="https://ideanauts.co.uk">ideanauts</a>.
+    </div>
+    <Header />
+    <main id="main">
+      {trail.length > 0 && <Breadcrumbs trail={trail} />}
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

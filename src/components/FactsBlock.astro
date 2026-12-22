@@ -1,0 +1,23 @@
+---
+import { business } from '../data/business';
+// Plain <dl>: easy for people, search and AI answers to quote.
+const facts: [string, string][] = [
+  ['Based in', `${business.address.locality}, ${business.address.region}`],
+  ['Areas covered', 'Brighton and Hove, East Sussex and West Sussex'], // TODO(#117): confirm wider coverage (Kent, Surrey, Hampshire)
+  ['Experience', `${business.yearsInBusiness} years in business`],
+  ['Award', business.awards[0].name],
+  ['Accreditations', business.accreditations.map((a) => a.name).join(', ')],
+  ['Google rating', `${business.rating.value} from ${business.rating.count} reviews`],
+  ['Knotweed', `${business.freeKnotweedId} and a ${business.guarantee}`],
+  ['Phone', business.phone],
+];
+---
+
+<dl class="grid gap-x-8 gap-y-3 sm:grid-cols-[max-content_1fr] rounded-[6px] bg-paper p-6 border border-slate/10">
+  {facts.map(([k, v]) => (
+    <>
+      <dt class="font-semibold">{k}</dt>
+      <dd class="text-flint">{v}</dd>
+    </>
+  ))}
+</dl>

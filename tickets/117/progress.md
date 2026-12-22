@@ -61,3 +61,9 @@
 - Added `/homeowners/`, `/developers/`, `/about/`, `/contact-us/` (demo form, free knotweed photo ID field), `/404.html`, `/guides/` plus 3 guides (Article JSON-LD, author "Phlorum ecology team", dated 2026-12-22), `/case-studies/` plus 2 sample pages, `llms.txt`, `robots.txt` (Disallow all in the demo, production lines in comments), sitemap excludes `/not-in-demo/`.
 - New placeholders: both case studies are sample layouts with no facts (`src/data/caseStudies.ts`); guide copy needs checking by Phlorum's ecologist (BNG August 2026 details especially); team headshots and client logos; ISO/CIEEM details.
 - Guide author is the organisation, not a named person, so nobody is credited with words they didn't write.
+
+## Done, run 4 part 1 (T19)
+
+- `tests/dist.test.ts` and `npm run check:dist` (build + 9 checks: one H1, unique titles/descriptions, canonical, noindex, JSON-LD parses, internal links resolve, img alt/size, one phone number). All pass.
+- Unsplash request `117-countryside` had status `error`: the bluebells pick id had a typo (`KlnXhZ58vFY` should be `KInXhZ58vFY`). Fixed; waiting for delivery.
+- Still to do in run 4 part 2: T17 place photos, T18 client images, T20 final checks and screenshots.

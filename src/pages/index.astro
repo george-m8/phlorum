@@ -7,6 +7,9 @@ import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import { business } from '../data/business';
 import { faqPage } from '../lib/schema';
+import { Image } from 'astro:assets';
+import { byId } from '../lib/photos';
+const hero = byId('nVaDvX0kmzY');
 
 const faqs = [
   { q: 'Where does Phlorum work?', a: 'We are based in Woodingdean, Brighton, and survey and treat across Brighton and Hove, East Sussex and West Sussex.' }, // TODO(#117): confirm coverage
@@ -27,8 +30,8 @@ const steps = [
   schema={[faqPage(faqs)]}
 >
   <section class="relative isolate overflow-hidden bg-downland-deep text-white">
-    {/* TODO(#117): replace this gradient with the picked Unsplash South Downs photo (run 4, T17) */}
-    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-downland-deep via-downland to-sky/40" aria-hidden="true"></div>
+    <Image src={hero.src} alt="" width={1600} height={900} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-downland-deep/90 via-downland-deep/70 to-downland-deep/20" aria-hidden="true"></div>
     <div class="mx-auto max-w-6xl px-4 py-20 md:py-28">
       <p class="font-semibold tracking-wide uppercase text-sm text-gorse">Ecology and environmental consultants, Brighton</p>
       <h1 class="mt-3 max-w-3xl text-white">Ecology and Japanese knotweed specialists for Sussex</h1>
@@ -39,6 +42,7 @@ const steps = [
         <a href="/contact-us/" class="rounded-[6px] bg-gorse px-6 py-3 font-semibold text-slate no-underline">Get a quote</a>
         <a href="/japanese-knotweed/" class="rounded-[6px] border border-white/60 px-6 py-3 text-white no-underline">Free knotweed photo ID</a>
       </div>
+      <p class="mt-10 text-xs text-white/80">Photo by <a class="text-white underline" href={hero.photographerUrl}>{hero.photographer}</a> on <a class="text-white underline" href="https://unsplash.com/?utm_source=zero_to_sixty&utm_medium=referral">Unsplash</a></p>
     </div>
   </section>
 
